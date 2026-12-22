@@ -1,0 +1,15 @@
+.env
+!.env.example
+.venv
+*.pyc
+__pycache__/
+*.txt
+!requirements.txt
+*.log
+textdata/*
+BIO-files/*
+.cache/*
+reasoner_inference testing/*
+no_sync/*
+delete/*
+testcode_no_sync/*

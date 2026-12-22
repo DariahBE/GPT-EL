@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0",
+  "default_family": "generic",
+  "models": {
+    "boris": {
+      "exact_models": [
+        "opencerebral/Boris-2-Think-Instruct"
+      ],
+      "match_patterns": ["boris-2", "boris2", "opencerebral/boris"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": true,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|im_end|>", "<|endoftext|>"],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "always_strip",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "supra": {
+      "exact_models": [
+        "SupraLabs/Supra2.5-Pro-Instruct"
+      ],
+      "match_patterns": ["supra2.5", "supralabs/supra"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": true,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|im_end|>", "<|endoftext|>"],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "smollm3": {
+      "exact_models": [
+        "HuggingFaceTB/SmolLM3-3B"
+      ],
+      "match_patterns": ["smollm3", "smollm-3"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|im_end|>", "<|endoftext|>"],
+        "tool_call_open": "<tool_call>",
+        "tool_call_close": "</tool_call>",
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": true,
+        "mode": "system_tag",
+        "enable_tag": "/think",
+        "disable_tag": "/no_think"
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "xml_tools",
+        "parser": "hermes_xml"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "qwen3": {
+      "exact_models": [
+        "Qwen/Qwen3-1.7B",
+        "models/Qwen3-30B-A3B-Instruct-2507"
+      ],
+      "match_patterns": ["qwen3", "qwen-3"],
+      "model_types": ["qwen3", "qwen3_moe"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|im_end|>", "<|endoftext|>"],
+        "tool_call_open": "<tool_call>",
+        "tool_call_close": "</tool_call>",
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": true,
+        "mode": "kwarg_enable_thinking",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "hermes_xml"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "qwen2.5": {
+      "exact_models": [
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-3B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "models/Qwen2.5-7B-Instruct"
+      ],
+      "match_patterns": ["qwen2.5", "qwen2"],
+      "model_types": ["qwen2", "qwen2_moe"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|im_end|>", "<|endoftext|>"],
+        "tool_call_open": "<tool_call>",
+        "tool_call_close": "</tool_call>",
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "hermes_xml"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "llama3": {
+      "exact_models": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "meta-llama/Llama-3.2-3B-Instruct"
+      ],
+      "match_patterns": ["llama-3", "llama3", "llama_3"],
+      "model_types": ["llama"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": "<|begin_of_text|>",
+        "eos_tokens": ["<|eot_id|>", "<|eom_id|>", "<|end_of_text|>"],
+        "tool_call_open": "<|python_tag|>",
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "llama3_json"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "phi4": {
+      "exact_models": [
+        "microsoft/Phi-4-mini-instruct"
+      ],
+      "match_patterns": ["phi-4", "phi4"],
+      "model_types": ["phi3"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|end|>", "<|endoftext|>"],
+        "tool_call_open": "<|tool_call|>",
+        "tool_call_close": "<|/tool_call|>",
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "phi4_json"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "granite3.3": {
+      "exact_models": [
+        "ibm-granite/granite-3.3-2b-instruct"
+      ],
+      "match_patterns": ["granite-3.3", "granite-3.", "granite3"],
+      "model_types": ["granite"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|end_of_text|>"],
+        "tool_call_open": "<|tool_call|>",
+        "tool_call_close": null,
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": "<response>",
+        "response_close": "</response>"
+      },
+      "thinking": {
+        "supported": true,
+        "mode": "kwarg_thinking",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "granite_json"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "falcon3": {
+      "exact_models": [
+        "tiiuae/Falcon3-7B-Instruct",
+        "tiiuae/Falcon3-3B-Instruct"
+      ],
+      "match_patterns": ["falcon3", "falcon-3"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": ["<|endoftext|>"],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "olmo2": {
+      "exact_models": [
+        "allenai/OLMo-2-1124-7B-Instruct"
+      ],
+      "match_patterns": ["olmo-2", "olmo2"],
+      "model_types": ["olmo2", "olmo"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": "<|endoftext|>",
+        "eos_tokens": ["<|endoftext|>"],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "mistral_v3": {
+      "exact_models": [
+        "mistralai/Mistral-7B-Instruct-v0.3",
+        "models/Mistral-7B-Instruct-v0.3"
+      ],
+      "match_patterns": ["mistral"],
+      "model_types": ["mistral"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": "<s>",
+        "eos_tokens": ["</s>"],
+        "tool_call_open": "[TOOL_CALLS]",
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "mistral_json"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "solar": {
+      "exact_models": [
+        "upstage/SOLAR-10.7B-Instruct-v1.0",
+        "models/SOLAR-10.7B-Instruct-v1.0"
+      ],
+      "match_patterns": ["solar"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": "<s>",
+        "eos_tokens": ["</s>"],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "gemma4": {
+      "exact_models": [
+        "google/gemma-4-E4B-it",
+        "models/gemma-4-E4B-it",
+        "google/gemma-4-26B-A4B",
+        "models/gemma-4-26B-A4B"
+      ],
+      "match_patterns": ["gemma-4", "gemma4"],
+      "model_types": ["gemma4", "gemma4_text"],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": "<bos>",
+        "eos_tokens": ["<turn|>", "<eos>"],
+        "tool_call_open": "<|tool_call>call:",
+        "tool_call_close": "<tool_call|>",
+        "think_open": "<|channel>thought",
+        "think_close": "<channel|>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": true,
+        "mode": "kwarg_enable_thinking",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "gemma4_dsl"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "gemini": {
+      "exact_models": [
+        "gemini-2.5-flash",
+        "gemini-2.5-pro",
+        "gemini-1.5-flash",
+        "gemini-1.5-pro"
+      ],
+      "match_patterns": ["gemini-", "google ai studio"],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": [],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": null,
+        "think_close": null,
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "native",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    },
+    "generic": {
+      "exact_models": [],
+      "match_patterns": [],
+      "model_types": [],
+      "supports_system_role": true,
+      "compact_prompt": false,
+      "tokens": {
+        "bos_token": null,
+        "eos_tokens": [],
+        "tool_call_open": null,
+        "tool_call_close": null,
+        "think_open": "<think>",
+        "think_close": "</think>",
+        "response_open": null,
+        "response_close": null
+      },
+      "thinking": {
+        "supported": false,
+        "mode": "none",
+        "enable_tag": null,
+        "disable_tag": null
+      },
+      "tools": {
+        "mode": "react",
+        "kwarg_name": "tools",
+        "parser": "react"
+      },
+      "generation_defaults": {
+        "add_special_tokens_with_template": false
+      }
+    }
+  }
+}

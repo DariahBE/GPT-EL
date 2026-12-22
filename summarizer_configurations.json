@@ -1,0 +1,13 @@
+{
+  "qwen2.5-7b-instruct-default": {
+    "model_name": "models/Qwen2.5-7B-Instruct",
+    "load_in_4bit": false,
+    "load_in_8bit": false,
+    "max_input_chars_per_file": 24000,
+    "max_new_tokens": 1024,
+    "temperature": 0.1,
+    "data_dir": "textdata",
+    "output_dir": "summaries",
+    "overwrite": false
+  }
+}
