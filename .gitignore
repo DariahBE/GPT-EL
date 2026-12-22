@@ -13,3 +13,4 @@ reasoner_inference testing/*
 no_sync/*
 delete/*
 testcode_no_sync/*
+*.pt
